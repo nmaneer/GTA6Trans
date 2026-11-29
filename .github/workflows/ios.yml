@@ -1,0 +1,20 @@
+name: iOS build check
+on:
+  push:
+    paths: ["ios/**", ".github/workflows/ios.yml"]
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate Xcode project
+        run: |
+          brew install xcodegen
+          cd ios && xcodegen generate
+      - name: Build (no code signing)
+        run: |
+          cd ios
+          set -o pipefail
+          xcodebuild -project ThaiSub.xcodeproj -scheme ThaiSub -configuration Release \
+            -sdk iphoneos -destination 'generic/platform=iOS' \
+            CODE_SIGNING_ALLOWED=NO build | tail -40

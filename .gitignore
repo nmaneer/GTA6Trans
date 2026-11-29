@@ -3,3 +3,6 @@ __pycache__/
 *.pyc
 .venv/
 lgtv_key.txt
+ios/*.xcodeproj/
+ios/**/Info.plist
+ios/**/*.entitlements

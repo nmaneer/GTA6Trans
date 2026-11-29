@@ -1,0 +1,64 @@
+name: ThaiSub
+options:
+  bundleIdPrefix: com.gta6trans
+  deploymentTarget:
+    iOS: "16.0"
+settings:
+  base:
+    # Change this one value to something unique (e.g. com.yourname) when signing with your own Apple ID.
+    BUNDLE_PREFIX: com.gta6trans
+    APP_GROUP_ID: group.$(BUNDLE_PREFIX).thaisub
+    SWIFT_VERSION: "5.9"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    TARGETED_DEVICE_FAMILY: "1,2"
+targets:
+  ThaiSub:
+    type: application
+    platform: iOS
+    sources: [App, Shared]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(BUNDLE_PREFIX).thaisub
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: ThaiSub
+        AppGroupID: $(APP_GROUP_ID)
+        BroadcastExtensionID: $(BUNDLE_PREFIX).thaisub.broadcast
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        NSLocalNetworkUsageDescription: ใช้เชื่อมต่อทีวี LG ในวง Wi-Fi เดียวกันเพื่อส่งซับไทยขึ้นจอ
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: true
+    entitlements:
+      path: App/ThaiSub.entitlements
+      properties:
+        com.apple.security.application-groups: [$(APP_GROUP_ID)]
+    dependencies:
+      - target: Broadcast
+  Broadcast:
+    type: app-extension
+    platform: iOS
+    sources: [Broadcast, Shared]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(BUNDLE_PREFIX).thaisub.broadcast
+    info:
+      path: Broadcast/Info.plist
+      properties:
+        CFBundleDisplayName: ThaiSub
+        AppGroupID: $(APP_GROUP_ID)
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: true
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.broadcast-services-upload
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).SampleHandler
+          RPBroadcastProcessMode: RPBroadcastProcessModeSampleBuffer
+    entitlements:
+      path: Broadcast/Broadcast.entitlements
+      properties:
+        com.apple.security.application-groups: [$(APP_GROUP_ID)]
+    dependencies:
+      - sdk: ReplayKit.framework
+      - sdk: Vision.framework
