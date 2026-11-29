@@ -51,6 +51,18 @@ export ANTHROPIC_API_KEY="sk-ant-..."   # macOS/Linux
 - **Remote Play หรือเปิดภาพ capture card ในโปรแกรม (OBS / Elgato 4K Capture Utility) เต็มจอ** → `source: screen`
 - **อ่านจาก capture card โดยตรง** (หรือ OBS Virtual Camera) → `source: device` แล้วลอง `device_index: 0, 1, 2…`
 
+## ใช้กับ PS Remote Play (ไม่ต้องมี capture card)
+
+1. ลง PS Remote Play บน PC แล้วล็อกอินบัญชี PSN เดียวกับ PS5
+2. ที่ PS5: Settings → System → Remote Play → เปิด **Enable Remote Play**
+3. เปิด Remote Play ให้ภาพเกมขึ้น (ห้ามย่อหน้าต่าง จะวางไว้หลังหน้าต่างอื่นก็ไม่ได้ เพราะโปรแกรมอ่านจากภาพที่เห็นบนจอ)
+4. ใน `config.yaml` ตั้ง `source: window` (Windows) โปรแกรมจะหาหน้าต่างที่ชื่อมีคำว่า `PS Remote Play` เอง
+   ย้ายหน้าต่างได้ตามใจ ถ้าเปลี่ยนขนาดหน้าต่างจนสัดส่วนภาพเปลี่ยน ให้รัน `calibrate.py` ใหม่
+   - macOS/Linux: ใช้ `source: screen` และอย่าย้ายหน้าต่างหลังตั้งตำแหน่งซับ
+5. ซับไทยขึ้นได้ 2 แบบ: `output: overlay` ลอยทับจอ PC หรือ `output: lgtv` ขึ้นบนทีวี LG (ดูหัวข้อถัดไป)
+
+ถ้าหาหน้าต่างไม่เจอ โปรแกรมจะพิมพ์รายชื่อหน้าต่างที่เปิดอยู่ให้ดู นำชื่อที่ถูกไปใส่ใน `window_title`
+
 ## เลือกตำแหน่งซับ (ทำครั้งแรกครั้งเดียว)
 
 เข้าเกมให้มีซับขึ้นจอ แล้วรัน:

@@ -29,6 +29,38 @@ class ScreenSource:
         self._sct.close()
 
 
+class WindowSource:
+    """Capture one window's client area (e.g. PS Remote Play), wherever it is."""
+
+    def __init__(self, title: str):
+        import mss
+
+        from .winfind import WindowFinder
+
+        self._finder = WindowFinder(title)
+        self._sct = mss.mss()
+        self._warned = False
+        if self._finder.rect() is None:
+            shown = "\n  ".join(self._finder.titles()[:30])
+            raise RuntimeError(
+                f"ไม่พบหน้าต่างที่ชื่อมีคำว่า \"{title}\" (หรือถูกย่ออยู่)\n"
+                f"หน้าต่างที่เปิดอยู่ตอนนี้:\n  {shown}\n"
+                "แก้ window_title ใน config.yaml ให้ตรงกับชื่อหน้าต่าง")
+
+    def read(self) -> np.ndarray | None:
+        rect = self._finder.rect()
+        if rect is None:
+            if not self._warned:
+                print("หาหน้าต่างเกมไม่เจอ หรือถูกย่ออยู่ — รอให้เปิดกลับมา")
+                self._warned = True
+            return None
+        self._warned = False
+        return np.asarray(self._sct.grab(rect))[:, :, :3]
+
+    def close(self) -> None:
+        self._sct.close()
+
+
 class DeviceSource:
     def __init__(self, index: int = 0):
         import cv2
@@ -51,6 +83,8 @@ class DeviceSource:
 
 
 def open_source(cfg: dict):
+    if cfg["source"] == "window":
+        return WindowSource(cfg["window_title"])
     if cfg["source"] == "device":
         return DeviceSource(cfg["device_index"])
     return ScreenSource(cfg["monitor"])

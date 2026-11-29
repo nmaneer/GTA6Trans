@@ -1,9 +1,11 @@
 # คัดลอกไฟล์นี้เป็น config.yaml แล้วแก้ค่า
 # ---------------------------------------------------------------
 # แหล่งภาพ (source)
-#   screen : จับภาพจากหน้าจอ PC (เช่น หน้าต่าง PS Remote Play / OBS / โปรแกรมของ capture card)
+#   window : จับภาพจากหน้าต่างโปรแกรมตามชื่อ เช่น PS Remote Play (เฉพาะ Windows) — ย้ายหน้าต่างได้ ไม่ต้องตั้งตำแหน่งซับใหม่
+#   screen : จับภาพทั้งจอ PC (ใช้บน macOS/Linux หรือเมื่อเปิดเกมเต็มจอ)
 #   device : อ่านจาก capture card หรือ OBS Virtual Camera โดยตรง
 source: screen
+window_title: "PS Remote Play"   # ใช้เมื่อ source: window (ใส่บางส่วนของชื่อหน้าต่างก็ได้)
 device_index: 0          # ใช้เมื่อ source: device (0, 1, 2 ... ลองเปลี่ยนถ้าไม่เจอ)
 monitor: 1               # ใช้เมื่อ source: screen (1 = จอหลัก)
 

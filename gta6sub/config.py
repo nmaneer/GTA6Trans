@@ -7,6 +7,7 @@ import yaml
 
 DEFAULTS: dict = {
     "source": "screen",
+    "window_title": "PS Remote Play",
     "device_index": 0,
     "monitor": 1,
     "subtitle_region": {"left": 0.15, "top": 0.80, "width": 0.70, "height": 0.15},
